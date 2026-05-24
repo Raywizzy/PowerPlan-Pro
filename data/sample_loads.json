@@ -1,0 +1,8 @@
+[
+  {"name": "Fridge", "quantity": 1, "watts": 150, "hoursNeeded": 8, "priority": "essential"},
+  {"name": "Router", "quantity": 1, "watts": 18, "hoursNeeded": 8, "priority": "essential"},
+  {"name": "Laptop", "quantity": 2, "watts": 65, "hoursNeeded": 6, "priority": "important"},
+  {"name": "LED lights", "quantity": 6, "watts": 9, "hoursNeeded": 6, "priority": "essential"},
+  {"name": "TV", "quantity": 1, "watts": 110, "hoursNeeded": 3, "priority": "optional"},
+  {"name": "POS terminal", "quantity": 1, "watts": 35, "hoursNeeded": 8, "priority": "essential"}
+]

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PowerPlan Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <strong>PowerPlan</strong>
+          <span>Pro</span>
+        </div>
+      </div>
+      <nav>
+        <a class="active" href="#loads">Load Planner</a>
+        <a href="#runtime">Runtime</a>
+        <a href="#costs">Cost Compare</a>
+        <a href="#report">Reports</a>
+      </nav>
+      <div class="sidebar-note">
+        <span>Scenario</span>
+        <strong>Home / Small Shop</strong>
+        <small>Saved 2026-05-24</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>Backup Power Planner</h1>
+          <p>Plan battery runtime, generator use, and essential loads during outages.</p>
+        </div>
+        <label>
+          Location
+          <select id="location">
+            <option>Home / Shop</option>
+            <option>Student Flat</option>
+            <option>Small Clinic</option>
+          </select>
+        </label>
+        <div class="status"><span></span> Plan Ready</div>
+      </header>
+
+      <section class="grid">
+        <section class="panel load-panel" id="loads">
+          <div class="panel-title">
+            <h2>Appliance Loads</h2>
+            <button id="addLoad" type="button">Add Load</button>
+          </div>
+          <div class="load-table">
+            <div class="load-head">
+              <span>Load</span>
+              <span>Qty</span>
+              <span>W</span>
+              <span>Hours</span>
+              <span>Priority</span>
+            </div>
+            <div id="loadRows"></div>
+          </div>
+        </section>
+
+        <section class="panel sizing-panel" id="runtime">
+          <div class="panel-title">
+            <h2>Battery & Inverter</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Battery Capacity
+              <span><input id="battery" type="number" value="2400" min="100" step="100" /> Wh</span>
+            </label>
+            <label>
+              Inverter Rating
+              <span><input id="inverter" type="number" value="1500" min="100" step="100" /> W</span>
+            </label>
+            <label>
+              Depth of Discharge
+              <span><input id="dod" type="number" value="85" min="10" max="100" step="5" /> %</span>
+            </label>
+            <label>
+              Solar Input
+              <span><input id="solar" type="number" value="250" min="0" step="50" /> W</span>
+            </label>
+            <label class="wide">
+              Outage Duration
+              <output id="outageLabel">6 h</output>
+              <input id="outage" type="range" min="1" max="24" value="6" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel result-panel" id="report">
+          <div class="panel-title">
+            <h2>Plan Results</h2>
+            <span id="planBadge">Covered</span>
+          </div>
+          <div class="metric-grid">
+            <article>
+              <span>Total Load</span>
+              <strong id="totalLoad">497 W</strong>
+            </article>
+            <article>
+              <span>Runtime</span>
+              <strong id="runtimeValue">13.77 h</strong>
+            </article>
+            <article>
+              <span>Usable Battery</span>
+              <strong id="usableBattery">2.04 kWh</strong>
+            </article>
+            <article>
+              <span>Inverter Headroom</span>
+              <strong id="headroom">1003 W</strong>
+            </article>
+          </div>
+          <div class="recommendation">
+            <div class="check">✓</div>
+            <p id="recommendation">Battery plan can cover the outage with current priorities.</p>
+          </div>
+          <div class="shed-box">
+            <span>Suggested shed load</span>
+            <strong id="shedLoads">TV</strong>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Runtime By Priority</h2>
+          </div>
+          <canvas id="runtimeChart" width="740" height="300"></canvas>
+        </section>
+
+        <section class="panel chart-panel" id="costs">
+          <div class="panel-title">
+            <h2>Energy Cost Comparison</h2>
+          </div>
+          <canvas id="costChart" width="740" height="300"></canvas>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-title">
+            <h2>Outage Schedule</h2>
+          </div>
+          <div id="timeline"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

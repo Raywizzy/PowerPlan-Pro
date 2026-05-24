@@ -1,0 +1,2 @@
+total_connected_w,essential_connected_w,required_energy_wh,usable_battery_wh,solar_offset_wh,estimated_runtime_h,inverter_headroom_w,generator_cost,grid_recharge_cost,recommendation,shed_loads
+497,257,2652,2040.0,1500,13.77,1003,5.62,0.65,Battery plan can cover the outage with current priorities.,TV
